@@ -1,0 +1,3 @@
+# Global gitignore (git's default core.excludesFile location).
+.DS_Store
+**/.claude/settings.local.json

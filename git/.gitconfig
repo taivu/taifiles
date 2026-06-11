@@ -1,0 +1,36 @@
+# ==============================================================
+# Shared .gitconfig — taifiles git package
+#
+# Identity (name/email) is NOT here: it lives in untracked
+# ~/.gitconfig.local, pulled in by the [include] at the bottom.
+# ~/.extra writes that file (git config --file ~/.gitconfig.local).
+# ==============================================================
+
+[alias]
+
+	# View abbreviated SHA, description, and history graph of the latest 20 commits
+	l = log --pretty=oneline -n 20 --graph --abbrev-commit
+
+# Git LFS (Large File Storage): files marked `filter=lfs` in a repo's
+# .gitattributes are stored as small text pointers in git, while the
+# real content lives on the LFS server. These hooks do the conversion.
+[filter "lfs"]
+
+	# On `git add`: replace the real file with its pointer before storing
+	clean = git-lfs clean -- %f
+
+	# On checkout: turn the pointer back into the real file (downloads it)
+	smudge = git-lfs smudge -- %f
+
+	# Single long-running process that batches clean/smudge for many files —
+	# much faster than spawning the commands above once per file
+	process = git-lfs filter-process
+
+	# Fail loudly if git-lfs isn't installed, instead of silently checking
+	# out pointer files where the real content should be
+	required = true
+
+# Per-machine identity and overrides — untracked, loaded last so it
+# wins. Git silently skips this if the file doesn't exist.
+[include]
+	path = ~/.gitconfig.local

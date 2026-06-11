@@ -1,0 +1,30 @@
+# ==============================================================
+# Ghostty config — taifiles ghostty package
+#
+# NOTE: Cmd+, in Ghostty opens the OTHER config file
+# (~/Library/Application Support/com.mitchellh.ghostty/config) —
+# add new settings HERE instead so they're tracked in taifiles.
+# Reload a running Ghostty with Cmd+Shift+, .
+# ==============================================================
+
+# --- appearance -------------------------------------------------
+font-family = lilex nerd font
+font-size = 14
+theme = gruvbox dark
+background-opacity = .86
+background-blur = true
+
+# --- clipboard --------------------------------------------------
+# read = ask: programs (incl. remote ssh output) can request clipboard
+# contents via OSC 52 — prompt instead of silently handing it over,
+# since clipboards often hold passwords.
+clipboard-read = ask
+clipboard-write = allow
+
+# --- keybinds ---------------------------------------------------
+# Cmd+V paste only when something is in the clipboard.
+keybind = performable:super+v=paste_from_clipboard
+
+# Shift+Enter sends ESC+CR — inserts a newline instead of submitting
+# in TUI apps like Claude Code.
+keybind = shift+enter=text:\x1b\r

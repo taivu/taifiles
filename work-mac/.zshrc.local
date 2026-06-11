@@ -1,0 +1,44 @@
+# ==============================================================
+# work-mac overlay — interactive-shell extras for the work Mac
+# Sourced at the end of the shared .zshrc. Install: `stow work-mac`
+# ==============================================================
+
+# --- PHP / Laravel (Herd) ---------------------------------------
+# Laravel Herd's PHP binaries + per-version ini scan dirs.
+# NOTE: Herd auto-injects these into ~/.zshrc; if they reappear
+# there, move them back here (git status on taifiles will catch it).
+export PATH="$HOME/Library/Application Support/Herd/bin/":$PATH
+export HERD_PHP_74_INI_SCAN_DIR="$HOME/Library/Application Support/Herd/config/php/74/"
+export HERD_PHP_82_INI_SCAN_DIR="$HOME/Library/Application Support/Herd/config/php/82/"
+export HERD_PHP_83_INI_SCAN_DIR="$HOME/Library/Application Support/Herd/config/php/83/"
+export HERD_PHP_84_INI_SCAN_DIR="$HOME/Library/Application Support/Herd/config/php/84/"
+
+# Composer global packages (laravel installer, etc.)
+export PATH="$HOME/.composer/vendor/bin:$PATH"
+
+# --- Bun (JS runtime) -------------------------------------------
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"  # shell completions
+
+# --- Ruby -------------------------------------------------------
+# Homebrew ruby (v4+) ahead of the ancient system ruby, plus rbenv
+# shims for per-project versions. Guarded: no-op without rbenv.
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
+
+# --- misc preferences ------------------------------------------
+export OCSFX_THEME=tlaude    # color theme for ocsfx
+
+# --- Android / Java ---------------------------------------------
+# JDK bundled with Android Studio, plus SDK platform-tools (adb)
+# and the emulator on PATH. Guarded so missing installs don't put
+# dead directories on PATH.
+if [ -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]; then
+  export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+fi

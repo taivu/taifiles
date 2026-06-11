@@ -1,0 +1,15 @@
+# ==============================================================
+# work-mac overlay — login-shell extras for the work Mac
+# Sourced at the end of the shared .zprofile. Install: `stow work-mac`
+# ==============================================================
+
+# --- nvm (Node version manager) ---------------------------------
+export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # loads the nvm function
+
+# --- phpmon (PHP Monitor helper binaries) -----------------------
+export PATH=~/.config/phpmon/bin:$PATH
+
+# --- OrbStack (Docker / Linux VMs) ------------------------------
+# CLI integration; silently skipped if OrbStack isn't installed.
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
